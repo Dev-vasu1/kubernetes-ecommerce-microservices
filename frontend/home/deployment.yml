@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: home-deployment
+  labels:
+    app: home
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: home
+  template:
+    metadata:
+      labels:
+        app: home
+    spec:
+      containers:
+      - name: home
+        image: 441541653182.dkr.ecr.us-east-1.amazonaws.com/shopping-site-home:3af77cee810dad91a0e0a80c94706f4366b9cf9d
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: home-service
+  labels:
+    app: home
+spec:
+  type: ClusterIP
+  selector:
+    app: home
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
